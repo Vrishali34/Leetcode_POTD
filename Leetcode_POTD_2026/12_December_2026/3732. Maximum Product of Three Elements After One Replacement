@@ -1,0 +1,12 @@
+class Solution {
+public:
+    long long maxProduct(vector<int>& nums) {
+        long long absMax = 0, absSecond = 0;
+        for (int num : nums) {
+            long long curAbs = abs(num);
+            if (curAbs > absMax) absSecond = absMax, absMax = curAbs;
+            else if (curAbs > absSecond) absSecond = curAbs;
+        }
+        return absMax * absSecond * 100000;
+    }
+};
